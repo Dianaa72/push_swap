@@ -25,3 +25,10 @@ void    rotate_to_top(t_stack *src, t_node *climber)
         }
     }
 }
+
+unsigned int max(unsigned int n, unsigned int m)
+{
+    if (n > m)
+        return (n);
+    return (m);
+}

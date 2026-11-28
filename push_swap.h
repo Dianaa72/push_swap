@@ -45,6 +45,13 @@ void 				sort_two(t_stack *a);
 void 				sort_three(t_stack *a);
 void 				sort_five(t_stack *a, t_stack *b);
 
+/* TURK */
+
+t_node				*target_b(t_stack *b, t_node *candidate);
+unsigned int   		how_many_r_to_climb(t_stack *mountain, t_node *traveler);
+int 				climbs_stack(t_stack *mountain, t_node *traveler);
+unsigned int 		climb_cost(t_stack *a, t_stack *b, t_node *candidate, t_node *target);
+
 /* STACK UTILS*/
 
 t_stack				*new_stack(char name);
@@ -85,6 +92,7 @@ void				rb(t_stack *b);
 void				rrb(t_stack *b);
 
 void    			rotate_to_top(t_stack *src, t_node *climber);
+unsigned int		max(unsigned int n, unsigned int m);
 
 /* FROM ARGV TO NODE FUNCTIONS */
 
