@@ -56,7 +56,7 @@ unsigned int   		how_many_r_to_climb(t_stack *mountain, t_node *traveler);
 int    				climbs_stack(t_stack *mountain, t_node *traveler);
 
 t_node  			*target_b(t_stack *b, t_node *candidate);
-t_node  			*target_b(t_stack *a, t_node *candidate);
+t_node  			*target_a(t_stack *a, t_node *candidate);
 void    			rotate_both(t_stack *a, t_stack *b, t_node *climber, t_node *target);
 void 				turk_them(t_stack *a, t_stack *b, t_node *candidate);
 
