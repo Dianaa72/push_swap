@@ -121,9 +121,7 @@ re: fclean all
 
 simple: all
 	$(CC) $(INCLUDES) $(B_NAME).c $(NAME) -o $(B_NAME).out
-	./push_swap.out 1 4 
-	./push_swap.out 1 7 
-	./push_swap.out 1 234 5 33333 6
+	./push_swap.out 1 4 -344 54545 778 398345 "234 111 333"
 
 oclean: fclean
 	rm -f *.out

@@ -51,6 +51,9 @@ int					little_sorters(t_stack *a, t_stack *b);
 /* TURK */
 
 t_node 				*cheapest(t_stack *a, t_stack *b);
+void   				fill_tables(t_stack *b, t_node **i_table, t_node **target_of, unsigned int size);
+t_node  			*pick_best(t_stack *a, t_stack *b, t_node **target_of);
+
 unsigned int 		climb_cost(t_stack *src, t_stack *dst, t_node *candidate, t_node *target);
 unsigned int   		how_many_r_to_climb(t_stack *mountain, t_node *traveler);
 int    				climbs_stack(t_stack *mountain, t_node *traveler);
