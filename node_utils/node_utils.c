@@ -21,9 +21,11 @@ t_node	*new_node(int value)
 		return (NULL);
 	node->prev = node;
 	node->next = node;
+	node->target = NULL;
 	node->value = value;
 	node->index = 0;
 	node->pos = 0;
+	node->climb_cost = 0;
 	return (node);
 }
 

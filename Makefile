@@ -66,7 +66,7 @@ PARSING = \
 	$(PARS)flag_utils.c\
 
 NODE_UTILS = \
-	$(N_U)list_utils.c\
+	$(N_U)node_utils.c\
 	$(N_U)stack_utils.c\
 	$(N_U)pos_and_index.c\
 	$(N_U)print_stack.c\
@@ -136,7 +136,7 @@ nl:
 g:
 	git pull
 	git add .
-	git commit -m "Quito printfs de depuración $$(date +%H:%M:%S)"
+	git commit -m "Primera versión completa del turk $$(date +%H:%M:%S)"
 	git push
 	git status
 	git log -1 --oneline

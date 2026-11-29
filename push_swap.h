@@ -27,9 +27,11 @@ typedef struct s_node
 {
 	struct s_node	*prev;
 	struct s_node	*next;
+	struct s_node	*target;
 	int				value;
 	unsigned int	index;
 	unsigned int	pos;
+	unsigned int	cost;
 }					t_node;
 
 typedef struct s_stack
@@ -39,18 +41,28 @@ typedef struct s_stack
 	char			name;
 }					t_stack;
 
-/* SORTING ALGORITHMS */
+/* LITTLE SORTING ALGORITHMS */
 
 void 				sort_two(t_stack *a);
 void 				sort_three(t_stack *a);
 void 				sort_five(t_stack *a, t_stack *b);
+int					little_sorters(t_stack *a, t_stack *b);
 
 /* TURK */
 
-t_node				*target_b(t_stack *b, t_node *candidate);
+t_node 				*cheapest(t_stack *a, t_stack *b);
+unsigned int 		climb_cost(t_stack *src, t_stack *dst, t_node *candidate, t_node *target);
 unsigned int   		how_many_r_to_climb(t_stack *mountain, t_node *traveler);
-int 				climbs_stack(t_stack *mountain, t_node *traveler);
-unsigned int 		climb_cost(t_stack *a, t_stack *b, t_node *candidate, t_node *target);
+int    				climbs_stack(t_stack *mountain, t_node *traveler);
+
+t_node  			*target_b(t_stack *b, t_node *candidate);
+t_node  			*target_b(t_stack *a, t_node *candidate);
+void    			rotate_both(t_stack *a, t_stack *b, t_node *climber, t_node *target);
+void 				turk_them(t_stack *a, t_stack *b, t_node *candidate);
+
+void				tk_phase_1(t_stack *a, t_stack *b);
+void				tk_phase_2(t_stack *a, t_stack *b);
+void				turk_full(t_stack *a, t_stack *b);
 
 /* STACK UTILS*/
 
