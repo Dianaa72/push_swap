@@ -60,11 +60,11 @@ PRINTF = \
 
 PARSING = \
 	$(PARS)argv_to_node.c\
-	$(PARS)index_of_disorder.c\
-	$(PARS)push_swap_main_checker.c\
-	$(PARS)main_utils.c\
 	$(PARS)flag_utils.c\
-
+	$(PARS)index_of_disorder.c\
+	$(PARS)main_utils.c\
+	$(PARS)push_swap_main_checker.c\
+	
 NODE_UTILS = \
 	$(N_U)node_utils.c\
 	$(N_U)stack_utils.c\
@@ -80,6 +80,9 @@ OPERATIONS = \
 
 ALGORITHMS = \
 	$(ALG)little_sorters.c\
+	$(ALG)turk_phases.c\
+	$(ALG)turk_movements.c\
+	$(ALG)turk_cost_and_climb.c\
 
 SOURCES = \
 	$(LIBFT)\

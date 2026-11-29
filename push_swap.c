@@ -46,21 +46,7 @@ int	main(int argc, char *argv[])
 	assign_positions_to_nodes(a);
 	print_stack(a);
 	ft_printf("\nOrdenando...\n");
-	if (a->size == 2)
-	{
-		write(1, "Sort2 time\nSteps:\n\n", 20);
-		sort_two(a);
-	}
-	else if (a->size == 3)
-	{
-		write(1, "Sort3 time\nSteps:\n\n", 20);
-		sort_three(a);
-	}
-	else if (a->size <= 5)
-	{
-		write(1, "Sort5 time\nSteps:\n\n", 20);
-		sort_five(a, b);
-	}
+	turk_full(a, b);
 	print_stack(a);
 	return (0);
 }

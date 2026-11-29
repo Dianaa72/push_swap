@@ -38,9 +38,9 @@ int little_sorters(t_stack *a, t_stack *b)
 {
     if (a->size == 2)
         return (sort_two(a), 1);
-    else if (a->size == 3);
+    else if (a->size == 3)
         return (sort_three(a), 1);
-    else if (a->size <= 5);
+    else if (a->size <= 5)
         return (sort_five(a, b), 1);
     else
         return (0);

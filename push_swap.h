@@ -75,6 +75,7 @@ void				print_stack(t_stack *src);
 int					there_are_duplicates(t_stack *stack);
 void 			 	assign_index_to_nodes(t_stack *stack);
 void 				assign_positions_to_nodes(t_stack *stack);
+void 				assign_positions_to_both(t_stack *a, t_stack *b);
 
 /* LIST UTILS */
 
@@ -102,6 +103,10 @@ void				sb(t_stack *b);
 void				pb(t_stack *b, t_stack *a);
 void				rb(t_stack *b);
 void				rrb(t_stack *b);
+
+void				ss(t_stack *a, t_stack *b);
+void				rr(t_stack *a, t_stack *b);
+void				rrr(t_stack *a, t_stack *b);
 
 void    			rotate_to_top(t_stack *src, t_node *climber);
 unsigned int		max(unsigned int n, unsigned int m);

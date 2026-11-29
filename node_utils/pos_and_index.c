@@ -48,6 +48,12 @@ void assign_positions_to_nodes(t_stack *stack)
     }    
 }
 
+void assign_positions_to_both(t_stack *a, t_stack *b)
+{
+    assign_positions_to_nodes(a);
+    assign_positions_to_nodes(b);
+}
+
 t_node    *max_node(t_stack *src)
 {
     t_node *finder;
