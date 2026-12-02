@@ -12,6 +12,19 @@
 
 #include "../push_swap.h"
 
+t_stack	*new_stack(char name)
+{
+	t_stack *stack;
+
+	stack = malloc(sizeof(t_stack));
+	if (!stack)
+		return (NULL);
+	stack->head = NULL;
+	stack->size = 0;
+	stack->name = name;
+	return (stack);
+}
+
 int	there_are_duplicates(t_stack *stack)
 {
     t_node  *a;
@@ -80,15 +93,4 @@ void	free_stack(t_stack *victim)
 	free(victim);
 }
 
-t_stack	*new_stack(char name)
-{
-	t_stack *stack;
 
-	stack = malloc(sizeof(t_stack));
-	if (!stack)
-		return (NULL);
-	stack->head = NULL;
-	stack->size = 0;
-	stack->name = name;
-	return (stack);
-}
