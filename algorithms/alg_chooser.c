@@ -2,8 +2,8 @@
 
 void    adaptive_alg(t_stack *a, t_stack *b)
 {
-    if (stacksize(origin) < 5)
-        small_sort(a, b);
+    if (a->size < 5)
+        little_sorters(a, b);
     else if (compute_disorder(a) < 0.2)
         o_n_sort(a, b)
     else if (compute_disorder(a) < 0.5)

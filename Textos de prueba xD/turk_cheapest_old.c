@@ -1,3 +1,5 @@
+#include "../push_swap.h"
+
 t_node *cheapest_old(t_stack *a, t_stack *b)
 {
     unsigned int i;

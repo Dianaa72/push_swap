@@ -26,6 +26,14 @@ void    rotate_to_top(t_stack *src, t_node *climber)
     }
 }
 
+void push_all_back(t_stack *a, t_stack *b)
+{
+    if (!a || !b || !b->head)
+        return ;
+    while (b->size)
+        pa(b, a);
+}
+
 unsigned int max(unsigned int n, unsigned int m)
 {
     if (n > m)

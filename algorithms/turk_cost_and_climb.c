@@ -107,4 +107,3 @@ int    climbs_stack(t_stack *mountain, t_node *traveler)
         return (1);
     return (0);
 }
-

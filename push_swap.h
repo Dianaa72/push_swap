@@ -67,6 +67,13 @@ void				tk_phase_1(t_stack *a, t_stack *b);
 void				tk_phase_2(t_stack *a, t_stack *b);
 void				turk_full(t_stack *a, t_stack *b);
 
+/* RADIX */
+
+int is_sorted(t_stack *a);
+int max_bits(t_stack *a);
+void radix_pass(t_stack *a, t_stack *b, unsigned int bit);
+void radix_all(t_stack *a, t_stack *b);
+
 /* STACK UTILS*/
 
 t_stack				*new_stack(char name);
@@ -113,6 +120,7 @@ void				rrr(t_stack *a, t_stack *b);
 
 void    			rotate_to_top(t_stack *src, t_node *climber);
 unsigned int		max(unsigned int n, unsigned int m);
+void 				push_all_back(t_stack *a, t_stack *b);
 
 /* FROM ARGV TO NODE FUNCTIONS */
 
