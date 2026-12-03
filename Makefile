@@ -83,6 +83,7 @@ ALGORITHMS = \
 	$(ALG)turk_phases.c\
 	$(ALG)turk_movements.c\
 	$(ALG)turk_cost_and_climb.c\
+	$(ALG)radix.c\
 
 SOURCES = \
 	$(LIBFT)\
@@ -120,8 +121,8 @@ re: fclean all
 #OTRAS COSAS ÚTILES#
 
 simple: all
-	$(CC) $(INCLUDES) $(B_NAME).c $(NAME) -o $(B_NAME).out
-	./push_swap.out 1 4 -344 54545 778 398345 "234 111 333"
+	$(CC) $(INCLUDES) $(B_NAME).c $(NAME) -o $(B_NAME)
+	./push_swap 1 4 -344 54545 778 398345 "234 111 333"
 
 oclean: fclean
 	rm -f *.out

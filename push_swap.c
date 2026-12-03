@@ -46,7 +46,8 @@ int	main(int argc, char *argv[])
 	assign_positions_to_nodes(a);
 	print_stack(a);
 	ft_printf("\nOrdenando...\n");
-	turk_full(a, b);
-	print_stack(a);
+	//turk_full(a, b);
+	radix_all(a, b);
+	//print_stack(a);
 	return (0);
 }

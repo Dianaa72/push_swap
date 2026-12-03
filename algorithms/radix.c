@@ -38,7 +38,7 @@ void radix_pass(t_stack *a, t_stack *b, unsigned int bit)
 {
     unsigned int i;
     unsigned int size;
-    int bit_value;
+    unsigned int bit_value;
 
     if (!a || !b)
         return ;
@@ -47,7 +47,7 @@ void radix_pass(t_stack *a, t_stack *b, unsigned int bit)
     while (i < size)
     {
         bit_value = (a->head->index >> bit) & 1;
-        if (a->head->index == bit_value)
+        if (bit_value == 1)
             ra(a);
         else
             pb(a, b);
@@ -65,7 +65,7 @@ void radix_all(t_stack *a, t_stack *b)
         return ;
     max = max_bits(a);
     bit = 0;
-    while (bit < max_bits)
+    while (bit < max)
     {
         radix_pass(a, b, bit);
         push_all_back(a, b);
