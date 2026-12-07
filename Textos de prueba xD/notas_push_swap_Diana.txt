@@ -1,0 +1,109 @@
+========================================================================
+RESUMEN DE PROGRESO Y HOJA DE RUTA PERSONAL - PUSH_SWAP (42 MADRID)
+========================================================================
+
+------------------------------------------------------------------------
+1. LO QUE YA HE HECHO (PASO 1: PARSEO DE FLAGS Y VALIDACIÓN DE NÚMEROS)
+------------------------------------------------------------------------
+
+A) push_swap.h
+   - Definí la estructura `t_config` con tres campos:
+     * `char *alg`: guarda el nombre limpio del algoritmo ("simple",
+       "medium", "complex" o "adaptive" por defecto).
+     * `int bench`: bandera booleana (0 o 1) para saber si `--bench` está activo.
+     * `int alg_count`: contador para asegurar que no se pase más de una
+       flag de algoritmo.
+   - Actualicé los prototipos de las funciones de parseo (`init_config`,
+     `parse_flag`, `is_flag_valid`, `is_valid_number_str`, etc.).
+
+B) parsing/flag_utils.c
+   - `is_exact_match`: función auxiliar `static` que compara longitud y
+     contenido exacto con `ft_strncmp` (evita falsos positivos como
+     "--simple123").
+   - `is_flag_valid`: valida que la flag sea exactamente `--bench`,
+     `--simple`, `--medium`, `--complex` o `--adaptive`.
+   - `init_config`: inicializa `t_config` con valores seguros (`"adaptive"`,
+     `bench = 0`, `alg_count = 0`).
+   - `parse_flag`: procesa las flags en cualquier posición de `argv`,
+     bloquea `--bench` duplicado, bloquea más de 1 flag de algoritmo y
+     guarda el nombre sin los guiones usando `arg + 2`.
+
+C) parsing/push_swap_main_checker.c
+   - Sustituí las comprobaciones con fallos (`full_dash_check` y
+     `has_morethan_digits`) por `is_valid_number_str` y `check_token` (`static`).
+   - Ahora valida correctamente números negativos y positivos tanto sueltos
+     ("-42") como dentro de cadenas entre comillas ("1 -42 +3 0"), rechazando
+     letras, signos sueltos o strings vacíos y manteniendo los mensajes de
+     error personalizados en `fd 2`.
+
+D) push_swap.c
+   - Dividí el flujo en `parse_args` (`static`), `exit_error` (`static`) y
+     `main` para cumplir las 25 líneas de Norminette.
+   - `parse_args` recorre todos los argumentos hasta el final sin cortarse
+     prematuramente, separando flags (`--`) de números sueltos o con espacios.
+   - `exit_error` libera tanto el stack `a` como el `b` antes de salir en
+     caso de error o duplicados (evitando leaks de memoria).
+
+------------------------------------------------------------------------
+2. LO QUE ME FALTA HACER PERSONALMENTE (PASOS 2 AL 5)
+------------------------------------------------------------------------
+
+[ ] PASO 2: Lectura de números desde archivos .txt
+    - Objetivo: permitir que el programa reciba un archivo de texto como
+      argumento (ej. `./push_swap numeros.txt`) y cargue sus números en `a`.
+    - Qué tengo que programar:
+      * En `parse_args`, si un argumento no empieza por `--` y no es un
+        número válido directamente, intentar abrirlo con `open(arg, O_RDONLY)`.
+      * Leer su contenido completo en un bucle con `read` y unirlo con
+        `ft_strjoin` hasta EOF (usando solo `read`, `write`, `open`, `close`).
+      * Sustituir saltos de línea (`\n`) y tabulaciones (`\t`) por espacios
+        (`' '`), validar el texto con `is_valid_number_str` y cargarlo en el
+        stack `a` con `string_to_node` (liberando la memoria leída).
+
+[ ] PASO 3: Arreglar alg_chooser.c y conectarlo en el main
+    - Objetivo: que el programa decida qué algoritmo ejecutar según `cfg.alg`
+      o el nivel de desorden, y salte la ordenación si ya está ordenado.
+    - Qué tengo que programar:
+      * En `main`, comprobar `if (is_sorted(a))` antes de ordenar para salir
+        limpiamente sin imprimir operaciones.
+      * Si `a->size <= 5`, llamar directamente a `little_sorters(a, b)`.
+      * Corregir `algorithms/alg_chooser.c` (quitar puntos y coma erróneos tras
+        los `if`, usar `ft_strncmp` en vez de `==` para comparar strings y
+        pasar `(t_stack *a, t_stack *b, t_config *cfg)`).
+      * Conectar los casos:
+        - "simple"   -> llamar a mi algoritmo O(n^2).
+        - "medium"   -> llamar a mi algoritmo Chunks O(n * sqrt(n)).
+        - "complex"  -> llamar a `turk_full(a, b)` (ya hecho por mi compañero).
+        - "adaptive" -> medir `compute_disorder(a)`: si < 0.2 usar simple,
+                        si < 0.5 usar medium, y si >= 0.5 usar `turk_full`.
+
+[ ] PASO 4: Implementar los dos algoritmos que faltan (Simple y Medium)
+    - Objetivo: cubrir las complejidades O(n^2) y O(n * sqrt(n)).
+    - Qué tengo que programar:
+      * Algoritmo Simple - O(n^2) (ej. `simple_sort` en `algorithms/`):
+        - Mientras `a->size > 3`: buscar `min_node(a)`, actualizar posiciones,
+          subirlo arriba con `rotate_to_top` y pasarlo a B con `pb`.
+        - Ordenar los 3 últimos de A con `sort_three(a)` y devolver todo de B
+          a A con `push_all_back(a, b)`.
+      * Algoritmo Medium / Chunks - O(n * sqrt(n)) (ej. `chunk_sort`):
+        - Calcular el tamaño de chunk (aprox. raíz cuadrada de `a->size`,
+          por ejemplo ~15-20 para 100 números y ~30-35 para 500).
+        - Fase 1 (A -> B): ir pasando elementos a B con `pb` cuando su índice
+          entre en el rango del chunk actual (haciendo `rb` si están en la
+          mitad inferior del chunk para dejarlos preordenados).
+        - Fase 2 (B -> A): mientras B tenga elementos, subir `max_node(b)`
+          arriba con `rotate_to_top` y devolverlo a A con `pa`.
+
+[ ] PASO 5: Implementar el modo Benchmark (--bench)
+    - Objetivo: mostrar las estadísticas de rendimiento por `fd 2` cuando
+      `cfg.bench == 1`, sin ensuciar las instrucciones de `fd 1`.
+    - Qué tengo que programar:
+      * Añadir una estructura o contadores para las 11 operaciones (`sa`, `sb`,
+        `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`) y el total,
+        incrementándolos dentro de las funciones de `operations/`.
+      * Guardar el desorden inicial (`compute_disorder(a)`) antes de ordenar
+        y registrar qué estrategia efectiva se ejecutó (especialmente en
+        modo `--adaptive`).
+      * Al final del `main`, si `cfg.bench == 1`, imprimir por `fd 2` el
+        porcentaje de desorden, estrategia + complejidad, total de operaciones
+        y el desglose de cada operación según el formato exacto del subject.

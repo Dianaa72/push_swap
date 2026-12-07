@@ -20,7 +20,7 @@ int	ft_istarget(int target, int c)
 		return (0);
 }
 
-int	has_morethan_digits(char *s)
+/*int	has_morethan_digits(char *s)
 {
 	while (*s)
 	{
@@ -32,6 +32,21 @@ int	has_morethan_digits(char *s)
 			return (write (2, "\tAlgo aquí no es num o espacio\n", 33), 1);
 	}
 	return (0);
+}*/
+static int	check_token(char *s, int *i, int *has_digit)
+{
+	if (s[*i] == '-' || s[*i] == '+')
+		(*i)++;
+	if (!ft_isdigit(s[*i]))
+		return (write(2, "\tAlgo aquí no es num o espacio\n", 33), 0);
+	while (ft_isdigit(s[*i]))
+	{
+		*has_digit = 1;
+		(*i)++;
+	}
+	if (s[*i] && s[*i] != ' ')
+		return (write(2, "\tAlgo aquí no es num o espacio\n", 33), 0);
+	return (1);
 }
 
 int	has_spaces(char *s)
@@ -56,7 +71,27 @@ int	has_nulls(char **s)
 	return (0);
 }
 
-int	full_dash_check(char **argv)
+int	is_valid_number_str(char *s)
+{
+	int	i;
+	int	has_digit;
+
+	i = 0;
+	has_digit = 0;
+	while (s[i])
+	{
+		while (s[i] == ' ')
+			i++;
+		if (!s[i])
+			break ;
+		if (!check_token(s, &i, &has_digit))
+			return (0);
+	}
+	if (!has_digit)
+		return (write(2, "\tAlgo aquí no es num o espacio\n", 33), 0);
+	return (1);
+}
+/*int	full_dash_check(char **argv)
 {
 	int flag_count;
 		
@@ -85,4 +120,4 @@ int	full_dash_check(char **argv)
 		argv++;
 	}
 	return (0);
-}
+}*/

@@ -12,7 +12,66 @@
 
 #include "push_swap.h"
 
+static int	exit_error(t_stack *a, t_stack *b)
+{
+	free_stack(a);
+	free_stack(b);
+	write(2, "Error\n", 6);
+	return (1);
+}
+
+static int	parse_args(char **argv, t_stack *a, t_config *cfg)
+{
+	while (*argv)
+	{
+		if ((*argv)[0] == '-' && (*argv)[1] == '-')
+		{
+			if (!parse_flag(*argv, cfg))
+				return (0);
+		}
+		else if (is_valid_number_str(*argv))
+		{
+			if (has_spaces(*argv))
+			{
+				if (!string_to_node(a, *argv))
+					return (0);
+			}
+			else if (!num_to_node(a, *argv))
+				return (0);
+		}
+		else
+			return (0);
+		argv++;
+	}
+	return (1);
+}
+
 int	main(int argc, char *argv[])
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_config	cfg;
+
+	if (argc < 2)
+		return (write(2, "\tArgumentos insuficientes\n", 26), 1);
+	argv++;
+	if (has_nulls(argv))
+		return (1);
+	a = new_stack('a');
+	b = new_stack('b');
+	init_config(&cfg);
+	if (!parse_args(argv, a, &cfg) || a->size == 0 || there_are_duplicates(a))
+		return (exit_error(a, b));
+	assign_index_to_nodes(a);
+	assign_positions_to_nodes(a);
+	ft_printf("Flag alg: %s | Bench: %d\n", cfg.alg, cfg.bench);
+	print_stack(a);
+	free_stack(a);
+	free_stack(b);
+	return (0);
+}
+
+/*int	main(int argc, char *argv[])
 {
 	t_stack	*a;
 	t_stack	*b;
@@ -50,4 +109,4 @@ int	main(int argc, char *argv[])
 	radix_all(a, b);
 	//print_stack(a);
 	return (0);
-}
+}*/

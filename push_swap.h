@@ -41,6 +41,13 @@ typedef struct s_stack
 	char			name;
 }					t_stack;
 
+typedef struct s_config
+{
+    char    *alg;       // "simple", "medium", "complex" o "adaptive" (por defecto)
+    int     bench;      // 0 o 1 si aparece --bench
+    int     alg_count;  // Contador de flags de algoritmo (máximo 1)
+}					t_config;
+
 /* LITTLE SORTING ALGORITHMS */
 
 void 				sort_two(t_stack *a);
@@ -140,6 +147,12 @@ int					has_spaces(char *s);
 
 int					full_dash_check(char **argv);
 int					is_flag_valid(char *argv);
+
+int					is_valid_number_str(char *s);
+
+void				init_config(t_config *cfg);
+int					parse_flag(char *arg, t_config *cfg);
+int					is_flag_valid(char *arg);
 
 /* LIST UTILS*/
 
