@@ -31,15 +31,12 @@ static int	parse_args(char **argv, t_stack *a, t_config *cfg)
 		}
 		else if (is_valid_number_str(*argv))
 		{
-			if (has_spaces(*argv))
-			{
-				if (!string_to_node(a, *argv))
-					return (0);
-			}
-			else if (!num_to_node(a, *argv))
+			if (has_spaces(*argv) && !string_to_node(a, *argv))
+				return (0);
+			else if (!has_spaces(*argv) && !num_to_node(a, *argv))
 				return (0);
 		}
-		else
+		else if (!file_to_node(a, *argv))
 			return (0);
 		argv++;
 	}

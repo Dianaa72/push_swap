@@ -60,6 +60,7 @@ PRINTF = \
 
 PARSING = \
 	$(PARS)argv_to_node.c\
+	$(PARS)file_utils.c\
 	$(PARS)flag_utils.c\
 	$(PARS)index_of_disorder.c\
 	$(PARS)main_utils.c\

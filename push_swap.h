@@ -133,6 +133,7 @@ void 				push_all_back(t_stack *a, t_stack *b);
 
 int					num_to_node(t_stack *a, char *s);
 int					string_to_node(t_stack *a, char *s);
+int					file_to_node(t_stack *a, char *filepath);
 
 int					is_too_much_for_int(char *s);
 long				ft_atol(char *nptr);
