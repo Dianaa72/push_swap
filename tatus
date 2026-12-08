@@ -1,0 +1,15 @@
+* [33mca71fbf[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m commit
+[31m|[m * [33m35a8545[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat(parsing): implementar parseo de flags, validación de números y flujo limpio del main
+[31m|[m * [33m77937d4[m Corregimos radix
+[31m|[m * [33m8c63685[m Añado funciones nuevas:
+[31m|[m * [33m4c4db59[m Cambios menores
+[31m|[m * [33mef80619[m Cosas :3
+[31m|[m * [33me4d131b[m Hago el turk. La verdad es que me está costando una barbaridad entenderlo, a pesar de que ya lo he programado y funciona xD
+[31m|[m * [33me689fed[m Cambiamos algunas cosas que estaban mal jajajaj
+[31m|[m * [33m1671a70[m Corrección menor
+[31m|[m * [33m518bba8[m Primera versión completa del turk
+[31m|[m * [33m8f8af25[m Añado: - Función max para comparar la función más grande entre dos números
+[31m|[m * [33m49e60c8[m Empiezo turk :)
+[31m|[m * [33md269e2e[m Cambios menores
+[31m|[m * [33m7193fa7[m Añado algoritmos de números pequeños ya funcionales, corrijo psr, añado wrties (obligatorios al parecer xD) y añado algún movimiento nuevo
+[31m|[m * [33mb52f57a[m Añado función para liberar stack y hago funciones para asignar posición e índice a cada nodo para luego usarlo en los algoritmos jeje
