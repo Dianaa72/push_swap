@@ -15,23 +15,22 @@
 double	compute_disorder(t_stack *a)
 {
 	int		mistakes;
-	int		total_pairs;
 	unsigned int	i;
+	unsigned long	total_pairs;
 	t_node	*to_check;
 
 	if(!a || !a->head || a->size < 2)
 		return (0.0);
-	ft_printf("\tCOMPUTE DISORDER: Condición de seguridad\n");
+	i = 0;
 	mistakes = 0;
-	total_pairs = 0;
 	to_check = a->head;
 	while (i < a->size - 1)
 	{
-		ft_printf("\tCOMPUTE DISORDER: Entramos en bucle\n");
 		mistakes +=mistake_counter(to_check, i, a->size); 
 		to_check = to_check->next;
 		i++;
 	}
+	total_pairs = (unsigned long)a->size * (a->size -1) / 2;
 	if (total_pairs == 0)
 		return (0.0);
 	return ((double) mistakes / total_pairs);
@@ -43,11 +42,11 @@ int mistake_counter(t_node *to_check, unsigned int i, unsigned int size)
 	int mistakes;
 	t_node *checker;
 
+	mistakes = 0;
 	checker = to_check->next;
 	j = i + 1;
 	while (j < size)
 	{
-		ft_printf("\tMISTAKE COUNTER: Entramos en el bucle\n");
 		if (to_check->value > checker->value)
 			mistakes++;
 		checker = checker->next;

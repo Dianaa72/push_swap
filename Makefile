@@ -1,4 +1,4 @@
-NAME = push_swap.a
+NAME = push_swap
 B_NAME = $(basename $(NAME))
 
 LIB = ./libft/
@@ -90,6 +90,7 @@ ALGORITHMS = \
 	$(ALG)simple_and_chunks.c\
 
 SOURCES = \
+	$(NAME).c\
 	$(LIBFT)\
 	$(PRINTF)\
 	$(PARSING)\
@@ -112,7 +113,7 @@ all: $(NAME)
 bonus: all
 
 $(NAME): $(OBJS)
-	ar rcs $(NAME) $(OBJS)
+	$(CC) $(OBJS) $(INCLUDES) -o $(NAME)
 
 clean:
 	rm -f $(OBJS)

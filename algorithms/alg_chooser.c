@@ -32,7 +32,7 @@ void	adaptive_alg(t_stack *a, t_stack *b)
 	if (a->size <= 5 || disorder < 0.2)
 	{
 		get_stats()->strategy_used = "O(n^2)";
-		o_nn_sort(a, b);
+		turk_full(a, b);
 	}
 	else if (disorder < 0.5)
 	{
@@ -42,7 +42,7 @@ void	adaptive_alg(t_stack *a, t_stack *b)
 	else
 	{
 		get_stats()->strategy_used = "O(n log n)";
-		turk_full(a, b);
+		radix_all(a, b);
 	}
 }
 
@@ -51,7 +51,7 @@ static void	run_forced_alg(t_stack *a, t_stack *b, char *alg)
 	if (is_alg(alg, "simple"))
 	{
 		get_stats()->strategy_used = "O(n^2)";
-		o_nn_sort(a, b);
+		turk_full(a, b);
 	}
 	else if (is_alg(alg, "medium"))
 	{
@@ -61,7 +61,7 @@ static void	run_forced_alg(t_stack *a, t_stack *b, char *alg)
 	else
 	{
 		get_stats()->strategy_used = "O(n log n)";
-		turk_full(a, b);
+		radix_all(a, b);
 	}
 }
 

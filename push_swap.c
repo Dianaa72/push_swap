@@ -62,7 +62,6 @@ int	main(int argc, char *argv[])
 	assign_positions_to_nodes(a);
 	alg_chooser(a, b, &cfg);
 	print_bench(&cfg);
-	print_stack(a);
 	free_stack(a);
 	free_stack(b);
 	return (0);
