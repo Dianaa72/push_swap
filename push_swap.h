@@ -179,6 +179,8 @@ int					is_flag_valid(char *arg);
 /* LIST UTILS*/
 
 double	compute_disorder(t_stack *a);
+int mistake_counter(t_node *to_check, unsigned int i, unsigned int size);
+
 void	adaptive_alg(t_stack *a, t_stack *b);
 void	alg_chooser(t_stack *a, t_stack *b, t_config *cfg);
 void	o_nn_sort(t_stack *a, t_stack *b);

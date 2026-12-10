@@ -105,7 +105,7 @@ L_PF = printf.h
 INCLUDES = -I. -I$(LIB) -I$(PF) -I$(PARS) -I$(N_U) -I$(OP)
 
 GIT_USER := $(shell git config user.name)
-CC = cc -Wall -Wextra -Werror
+CC = cc -Wall -Wextra -Werror -g
 
 all: $(NAME)
 
