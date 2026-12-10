@@ -52,9 +52,6 @@ typedef struct s_stats
 	int		rrr;
 }			t_stats;
 
-t_stats	*get_stats(void);
-void	print_bench(t_config *cfg);
-
 typedef struct s_stack
 {
 	t_node			*head;
@@ -68,6 +65,9 @@ typedef struct s_config
     int     bench;      // 0 o 1 si aparece --bench
     int     alg_count;  // Contador de flags de algoritmo (máximo 1)
 }					t_config;
+
+t_stats	*get_stats(void);
+void	print_bench(t_config *cfg);
 
 /* LITTLE SORTING ALGORITHMS */
 

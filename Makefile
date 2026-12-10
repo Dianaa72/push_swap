@@ -34,7 +34,7 @@ LIBFT = \
 	$(LIB)ft_strdup.c\
 	$(LIB)ft_substr.c\
 	$(LIB)ft_strjoin.c\
-	$(LIB)ft_strtrim.c\to
+	$(LIB)ft_strtrim.c\
 	$(LIB)ft_split.c\
 	$(LIB)ft_striteri.c\
 	$(LIB)ft_putchar_fd.c\
