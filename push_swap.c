@@ -9,7 +9,6 @@
 /*   Updated: 2026/11/25 13:10:49 by fhidalgo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "push_swap.h"
 
 static int	exit_error(t_stack *a, t_stack *b)
@@ -61,13 +60,12 @@ int	main(int argc, char *argv[])
 		return (exit_error(a, b));
 	assign_index_to_nodes(a);
 	assign_positions_to_nodes(a);
-	ft_printf("Flag alg: %s | Bench: %d\n", cfg.alg, cfg.bench);
-	print_stack(a);
+	alg_chooser(a, b, &cfg);
+	print_bench(&cfg);
 	free_stack(a);
 	free_stack(b);
 	return (0);
 }
-
 /*int	main(int argc, char *argv[])
 {
 	t_stack	*a;

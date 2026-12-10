@@ -15,17 +15,29 @@
 void	ss(t_stack *a, t_stack *b)
 {
 	if (swap(a) && swap(b))
+	{
+		get_stats()->ss++;
+		get_stats()->total++;
 		write(1, "ss\n", 3);
+	}
 }
 
 void	rr(t_stack *a, t_stack *b)
 {
 	if (rotate(a) && rotate(b))
+	{
+		get_stats()->rr++;
+		get_stats()->total++;
 		write(1, "rr\n", 3);
+	}
 }
 
 void	rrr(t_stack *a, t_stack *b)
 {
-	if(r_rotate(a) && r_rotate(b))
+	if (r_rotate(a) && r_rotate(b))
+	{
+		get_stats()->rrr++;
+		get_stats()->total++;
 		write(1, "rrr\n", 4);
+	}
 }

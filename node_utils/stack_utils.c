@@ -89,7 +89,7 @@ void	free_stack(t_stack *victim)
 		killer = accomplice;
 		i++;
 	}
-	ft_printf("\t\tLiberando stack con tamaño %d...\n", victim->size);
+	//ft_printf("\t\tLiberando stack con tamaño %d...\n", victim->size);
 	free(victim);
 }
 

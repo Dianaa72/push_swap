@@ -34,7 +34,7 @@ LIBFT = \
 	$(LIB)ft_strdup.c\
 	$(LIB)ft_substr.c\
 	$(LIB)ft_strjoin.c\
-	$(LIB)ft_strtrim.c\
+	$(LIB)ft_strtrim.c\to
 	$(LIB)ft_split.c\
 	$(LIB)ft_striteri.c\
 	$(LIB)ft_putchar_fd.c\
@@ -65,6 +65,7 @@ PARSING = \
 	$(PARS)index_of_disorder.c\
 	$(PARS)main_utils.c\
 	$(PARS)push_swap_main_checker.c\
+	$(PARS)bench_utils.c\
 	
 NODE_UTILS = \
 	$(N_U)node_utils.c\
@@ -85,6 +86,8 @@ ALGORITHMS = \
 	$(ALG)turk_movements.c\
 	$(ALG)turk_cost_and_climb.c\
 	$(ALG)radix.c\
+	$(ALG)alg_chooser.c\
+	$(ALG)simple_and_chunks.c\
 
 SOURCES = \
 	$(LIBFT)\

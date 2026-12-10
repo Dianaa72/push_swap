@@ -1,42 +1,51 @@
 #include "../push_swap.h"
 
-
-void    rotate_to_top(t_stack *src, t_node *climber)
+static void	do_rotate(t_stack *src, int reverse)
 {
-    unsigned int	i;
-
-    i = 0;
-    if (climber->pos <= (src->size / 2))
-    {
-        while (i < climber->pos)
-        {
-            rotate(src);
-            ft_printf("r%c\n", src->name);
-            i++;
-        }
-        }
-    else
-    {
-        while (i < src->size - climber->pos)
-        {
-            r_rotate(src);
-            ft_printf("rr%c\n", src->name);
-            i++;
-        }
-    }
+	if (!reverse && src->name == 'a')
+		ra(src);
+	else if (!reverse && src->name == 'b')
+		rb(src);
+	else if (reverse && src->name == 'a')
+		rra(src);
+	else if (reverse && src->name == 'b')
+		rrb(src);
 }
 
-void push_all_back(t_stack *a, t_stack *b)
+void	rotate_to_top(t_stack *src, t_node *climber)
 {
-    if (!a || !b || !b->head)
-        return ;
-    while (b->size)
-        pa(b, a);
+	unsigned int	i;
+
+	i = 0;
+	if (climber->pos <= (src->size / 2))
+	{
+		while (i < climber->pos)
+		{
+			do_rotate(src, 0);
+			i++;
+		}
+	}
+	else
+	{
+		while (i < src->size - climber->pos)
+		{
+			do_rotate(src, 1);
+			i++;
+		}
+	}
 }
 
-unsigned int max(unsigned int n, unsigned int m)
+void	push_all_back(t_stack *a, t_stack *b)
 {
-    if (n > m)
-        return (n);
-    return (m);
+	if (!a || !b || !b->head)
+		return ;
+	while (b->size)
+		pa(b, a);
+}
+
+unsigned int	max(unsigned int n, unsigned int m)
+{
+	if (n > m)
+		return (n);
+	return (m);
 }
