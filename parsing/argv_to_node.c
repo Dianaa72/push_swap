@@ -17,7 +17,7 @@ int	is_too_much_for_int(char *s)
 	long	num;
 
 	if (ft_strlen(s) > 11)
-		return (write(2, "\tError\n", 28), 1);
+		return (write(2, "\tError\n", 8), 1);
 	num = ft_atol(s);
 	if (num > INT_MAX || num < INT_MIN)
 		return (1);
