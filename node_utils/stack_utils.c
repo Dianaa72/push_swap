@@ -83,13 +83,11 @@ void	free_stack(t_stack *victim)
 	killer = victim->head;
 	while (i < victim->size)
 	{
-		//ft_printf("\t\tLiberando nodo con valor %d...\n", killer->value);
 		accomplice = killer->next;
 		free(killer);
 		killer = accomplice;
 		i++;
 	}
-	ft_printf("\t\tLiberando stack con tamaño %d...\n", victim->size);
 	free(victim);
 }
 
