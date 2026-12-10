@@ -80,9 +80,3 @@ void	alg_chooser(t_stack *a, t_stack *b, t_config *cfg)
 	else
 		run_forced_alg(a, b, cfg->alg);
 }
-
-//small_sort = para ordenar stacks menores a 5 números
-//force_alg = será una función int que será 1 sólo si se ha especificado una flag de ordenación concreta que NO sea adaptative
-//o_n_sort = el que ordena en complejidad n
-//o_nsqrtn_sort = el que ordena en complejidad n raiz2 n
-//o_nlogn_sort = el que ordena en complejidad n log n

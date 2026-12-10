@@ -68,6 +68,7 @@ PARSING = \
 	$(PARS)bench_utils.c\
 	
 NODE_UTILS = \
+	$(N_U)index_assigner.c\
 	$(N_U)node_utils.c\
 	$(N_U)stack_utils.c\
 	$(N_U)pos_and_index.c\
@@ -85,6 +86,7 @@ ALGORITHMS = \
 	$(ALG)turk_phases.c\
 	$(ALG)turk_movements.c\
 	$(ALG)turk_cost_and_climb.c\
+	$(ALG)turk_cheapest.c\
 	$(ALG)radix.c\
 	$(ALG)alg_chooser.c\
 	$(ALG)simple_and_chunks.c\
@@ -136,6 +138,7 @@ oclean: fclean
 
 nc:
 	norminette *.c
+	norminette */*.c
 
 nl: 
 	norminette *.h

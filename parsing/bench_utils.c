@@ -89,4 +89,4 @@ void	print_bench(t_config *cfg)
 		write(2, s->strategy_used, ft_strlen(s->strategy_used));
 	write(2, "\n", 1);
 	print_ops_err(s);
-}   
+}

@@ -94,7 +94,7 @@ int	is_valid_number_str(char *s)
 /*int	full_dash_check(char **argv)
 {
 	int flag_count;
-		
+
 	flag_count = 0;
 	while (*argv)
 	{

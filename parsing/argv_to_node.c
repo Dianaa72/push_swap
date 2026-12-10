@@ -17,17 +17,17 @@ int	is_too_much_for_int(char *s)
 	long	num;
 
 	if (ft_strlen(s) > 11)
-		return (write(2, "\tError: demasiado para int\n", 28), 1);
+		return (write(2, "\tError\n", 28), 1);
 	num = ft_atol(s);
 	if (num > INT_MAX || num < INT_MIN)
-		return (write(2, "\tBien: tenemos un int precioso\n", 32), 1);
+		return (1);
 	return (0);
 }
 
 void	free_grid(char **grid)
 {
 	size_t	i;
-	
+
 	if (!grid)
 		return ;
 	i = 0;
@@ -48,7 +48,6 @@ int	num_to_node(t_stack *a, char *s)
 	node = node_back(a, new_node(ft_atoi(s)));
 	if (!node)
 		return (0);
-	//ft_printf("\t\tn2n - Creado nodo con valor %d\n", node->value);
 	return (1);
 }
 
@@ -58,7 +57,7 @@ int	string_to_node(t_stack *a, char *s)
 	char	**twin;
 	int		value;
 
-	if (!a|| !s)
+	if (!a || !s)
 		return (0);
 	grid = ft_split(s, ' ');
 	if (!grid)
@@ -70,11 +69,9 @@ int	string_to_node(t_stack *a, char *s)
 		if (is_too_much_for_int(*twin))
 			return (free_grid(grid), 0);
 		value = ft_atoi(*twin);
-		//ft_printf("\t\ts2n - Creado nodo con valor %d\n", value);
 		node_back(a, new_node(value));
 		twin++;
 	}
 	free_grid(grid);
-	//write(2, "\tNodo a partir de string creado\n", 33);
 	return (1);
 }

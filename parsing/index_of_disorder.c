@@ -14,33 +14,33 @@
 
 double	compute_disorder(t_stack *a)
 {
-	int		mistakes;
+	int				mistakes;
 	unsigned int	i;
 	unsigned long	total_pairs;
-	t_node	*to_check;
+	t_node			*to_check;
 
-	if(!a || !a->head || a->size < 2)
+	if (!a || !a->head || a->size < 2)
 		return (0.0);
 	i = 0;
 	mistakes = 0;
 	to_check = a->head;
 	while (i < a->size - 1)
 	{
-		mistakes +=mistake_counter(to_check, i, a->size); 
+		mistakes += mistake_counter(to_check, i, a->size);
 		to_check = to_check->next;
 		i++;
 	}
-	total_pairs = (unsigned long)a->size * (a->size -1) / 2;
+	total_pairs = (unsigned long)a->size * (a->size - 1) / 2;
 	if (total_pairs == 0)
 		return (0.0);
-	return ((double) mistakes / total_pairs);
+	return ((double)mistakes / total_pairs);
 }
 
-int mistake_counter(t_node *to_check, unsigned int i, unsigned int size)
+int	mistake_counter(t_node *to_check, unsigned int i, unsigned int size)
 {
 	unsigned int	j;
-	int mistakes;
-	t_node *checker;
+	int				mistakes;
+	t_node			*checker;
 
 	mistakes = 0;
 	checker = to_check->next;
@@ -54,5 +54,3 @@ int mistake_counter(t_node *to_check, unsigned int i, unsigned int size)
 	}
 	return (mistakes);
 }
-
-

@@ -31,7 +31,7 @@ static int	is_exact_match(char *s1, char *s2)
 
 int	is_flag_valid(char *arg)
 {
-      //ft_printf("\t\tEntramos en is_flag_valid\n");
+	// ft_printf("\t\tEntramos en is_flag_valid\n");
 	if (is_exact_match(arg, "--bench"))
 		return (1);
 	if (is_exact_match(arg, "--simple"))
@@ -42,7 +42,7 @@ int	is_flag_valid(char *arg)
 		return (1);
 	if (is_exact_match(arg, "--adaptive"))
 		return (1);
-    //ft_printf("\t\tFlag = %s\n", argv);
+	// ft_printf("\t\tFlag = %s\n", argv);
 	return (0);
 }
 
@@ -73,19 +73,19 @@ int	parse_flag(char *arg, t_config *cfg)
 
 /*int is_flag_valid(char *argv)
 {
-    //ft_printf("\t\tEntramos en is_flag_valid\n");
-    if (word_check(argv, "--bench"))
-        return (1);
-    else if (word_check(argv, "--simple"))
-        return (1);
-    else if (word_check(argv, "--medium"))
-        return (1);
-    else if (word_check(argv, "--complex"))
-        return (1);
-    else if (word_check(argv, "--adaptive"))
-        return (1);
-    //ft_printf("\t\tFlag = %s\n", argv);
-    return (0);
+	//ft_printf("\t\tEntramos en is_flag_valid\n");
+	if (word_check(argv, "--bench"))
+		return (1);
+	else if (word_check(argv, "--simple"))
+		return (1);
+	else if (word_check(argv, "--medium"))
+		return (1);
+	else if (word_check(argv, "--complex"))
+		return (1);
+	else if (word_check(argv, "--adaptive"))
+		return (1);
+	//ft_printf("\t\tFlag = %s\n", argv);
+	return (0);
 }*/
 
 // char    *complexity_flag(char *arg)
@@ -97,7 +97,7 @@ int	parse_flag(char *arg, t_config *cfg)
 //         extraer flag y guardarla en variable c_flag
 //         return (c_flag);
 //     }
-//     else 
+//     else
 //         return (NULL);
 // }
 

@@ -44,13 +44,13 @@ t_node	*node_front(t_stack *stack, t_node *new)
 	}
 	else
 	{
-		stack_front = stack->head;			// Defino la cabeza
-		stack_back = stack->head->prev;		// Defino el último
-		new->next = stack->head;			// POV new: nueva cabeza 	-> cabeza
-		new->prev = stack_back;				// POV new: último 		-> nueva cabeza
-		stack_front->prev = new;			// POV head: nueva cabeza 	<- cabeza
-		stack_back->next = new;				// POV head: último 	-> nueva cabeza
-		stack->head = new;					// Defino la cabeza como nueva cabeza
+		stack_front = stack->head;
+		stack_back = stack->head->prev;
+		new->next = stack->head;
+		new->prev = stack_back;
+		stack_front->prev = new;
+		stack_back->next = new;
+		stack->head = new;
 	}
 	stack->size++;
 	return (new);
@@ -71,12 +71,12 @@ t_node	*node_back(t_stack *stack, t_node *new)
 	}
 	else
 	{
-		stack_tail = stack->head->prev;		// Defino la cola
-		stack_head = stack->head;			// Defino el primero
-		new->next = stack_head;				// POV new: nueva cola 	-> cabeza
-		new->prev = stack_tail;				// POV new: cola 		<- nueva cola
-		stack_tail->next = new;				// POV cola: cola 		-> nueva cola
-		stack_head->prev = new;				// POV cola: cabeza		<- cola
+		stack_tail = stack->head->prev;
+		stack_head = stack->head;
+		new->next = stack_head;
+		new->prev = stack_tail;
+		stack_tail->next = new;
+		stack_head->prev = new;
 	}
 	stack->size++;
 	return (new);

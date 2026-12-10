@@ -14,7 +14,7 @@
 
 t_stack	*new_stack(char name)
 {
-	t_stack *stack;
+	t_stack	*stack;
 
 	stack = malloc(sizeof(t_stack));
 	if (!stack)
@@ -27,38 +27,38 @@ t_stack	*new_stack(char name)
 
 int	there_are_duplicates(t_stack *stack)
 {
-    t_node  *a;
-    t_node *b;
-    unsigned int i;
-    unsigned int j;
-    
-    if (!stack || !stack->head)
-        return (0);
-    a = stack->head;
-    i = 0;
-    while(i < stack->size)
-    {
-        j = i + 1;
-        b = a->next;
-        while (j < stack->size)
-        {
-            if (b->value == a->value)
-                return (1);         
-            b = b->next;
-            j++;
-        }
-        i++;
-        a = a->next;
-    }
+	t_node			*a;
+	t_node			*b;
+	unsigned int	i;
+	unsigned int	j;
+
+	if (!stack || !stack->head)
+		return (0);
+	a = stack->head;
+	i = 0;
+	while (i < stack->size)
+	{
+		j = i + 1;
+		b = a->next;
+		while (j < stack->size)
+		{
+			if (b->value == a->value)
+				return (1);
+			b = b->next;
+			j++;
+		}
+		i++;
+		a = a->next;
+	}
 	return (0);
 }
 
 unsigned int	stack_size_assigner(t_stack *stack)
 {
 	unsigned int	i;
-    t_node  *checker;
+	t_node			*checker;
 
-    if (!stack || !stack->head)
+	if (!stack || !stack->head)
 		return (0);
 	i = 1;
 	checker = stack->head->next;
@@ -73,9 +73,9 @@ unsigned int	stack_size_assigner(t_stack *stack)
 
 void	free_stack(t_stack *victim)
 {
-	unsigned int i;
-	t_node *killer;
-	t_node *accomplice;
+	unsigned int	i;
+	t_node			*killer;
+	t_node			*accomplice;
 
 	if (!victim)
 		return ;
@@ -90,5 +90,3 @@ void	free_stack(t_stack *victim)
 	}
 	free(victim);
 }
-
-
