@@ -1,27 +1,84 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   alg_chooser.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 01:18:53 by marvin            #+#    #+#             */
+/*   Updated: 2026/12/10 01:18:53 by marvin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
-void    adaptive_alg(t_stack *a, t_stack *b)
+static int	is_alg(char *s1, char *s2)
 {
-    if (a->size < 5)
-        little_sorters(a, b);
-    else if (compute_disorder(a) < 0.2)
-        o_n_sort(a, b)
-    else if (compute_disorder(a) < 0.5)
-        o_nsqrtn_sort(a, b);
-    else
-        o_nlogn_sort(a, b);
+	size_t	len1;
+	size_t	len2;
+
+	len1 = ft_strlen(s1);
+	len2 = ft_strlen(s2);
+	if (len1 != len2)
+		return (0);
+	return (ft_strncmp(s1, s2, len1) == 0);
 }
 
-void     alg_chooser(char *c_flag)
+void	adaptive_alg(t_stack *a, t_stack *b)
 {
-    if (flag == "simple");
-        o_nn_sort(a, b);
-    if (flag == "complex");
-        o_nlogn_sort(a, b);
-    if (flag == "medium");
-        o_nsqrtn_sort(a, b);
-    if (flag == "adaptive");
-        adaptive_alg(a, b);
+	double	disorder;
+
+	disorder = get_stats()->disorder;
+	if (a->size <= 5 || disorder < 0.2)
+	{
+		get_stats()->strategy_used = "O(n^2)";
+		o_nn_sort(a, b);
+	}
+	else if (disorder < 0.5)
+	{
+		get_stats()->strategy_used = "O(n sqrt(n))";
+		o_nsqrtn_sort(a, b);
+	}
+	else
+	{
+		get_stats()->strategy_used = "O(n log n)";
+		turk_full(a, b);
+	}
+}
+
+static void	run_forced_alg(t_stack *a, t_stack *b, char *alg)
+{
+	if (is_alg(alg, "simple"))
+	{
+		get_stats()->strategy_used = "O(n^2)";
+		o_nn_sort(a, b);
+	}
+	else if (is_alg(alg, "medium"))
+	{
+		get_stats()->strategy_used = "O(n sqrt(n))";
+		o_nsqrtn_sort(a, b);
+	}
+	else
+	{
+		get_stats()->strategy_used = "O(n log n)";
+		turk_full(a, b);
+	}
+}
+
+void	alg_chooser(t_stack *a, t_stack *b, t_config *cfg)
+{
+	if (!a || !b)
+		return ;
+	get_stats()->disorder = compute_disorder(a);
+	if (is_sorted(a))
+	{
+		get_stats()->strategy_used = "O(1)";
+		return ;
+	}
+	if (is_alg(cfg->alg, "adaptive"))
+		adaptive_alg(a, b);
+	else
+		run_forced_alg(a, b, cfg->alg);
 }
 
 //small_sort = para ordenar stacks menores a 5 números

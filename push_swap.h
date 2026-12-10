@@ -34,6 +34,27 @@ typedef struct s_node
 	unsigned int	cost;
 }					t_node;
 
+typedef struct s_stats
+{
+	double	disorder;
+	char	*strategy_used;
+	int		total;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+}			t_stats;
+
+t_stats	*get_stats(void);
+void	print_bench(t_config *cfg);
+
 typedef struct s_stack
 {
 	t_node			*head;
@@ -156,5 +177,12 @@ int					parse_flag(char *arg, t_config *cfg);
 int					is_flag_valid(char *arg);
 
 /* LIST UTILS*/
+
+double	compute_disorder(t_stack *a);
+void	adaptive_alg(t_stack *a, t_stack *b);
+void	alg_chooser(t_stack *a, t_stack *b, t_config *cfg);
+void	o_nn_sort(t_stack *a, t_stack *b);
+void	o_nsqrtn_sort(t_stack *a, t_stack *b);
+int		 file_to_node(t_stack *a, char *filename);
 
 #endif

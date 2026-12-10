@@ -15,24 +15,39 @@
 void	sa(t_stack *a)
 {
 	if (swap(a))
+	{
+		get_stats()->sa++;
+		get_stats()->total++;
 		write(1, "sa\n", 3);
-
+	}
 }
 
 void	pa(t_stack *b, t_stack *a)
 {
 	if (push(b, a, b->head))
+	{
+		get_stats()->pa++;
+		get_stats()->total++;
 		write(1, "pa\n", 3);
+	}
 }
 
 void	ra(t_stack *a)
 {
-	if(rotate(a))
+	if (rotate(a))
+	{
+		get_stats()->ra++;
+		get_stats()->total++;
 		write(1, "ra\n", 3);
+	}
 }
 
 void	rra(t_stack *a)
 {
-	if(r_rotate(a))
+	if (r_rotate(a))
+	{
+		get_stats()->rra++;
+		get_stats()->total++;
 		write(1, "rra\n", 4);
+	}
 }
