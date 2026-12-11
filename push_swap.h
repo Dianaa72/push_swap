@@ -61,9 +61,10 @@ typedef struct s_stack
 
 typedef struct s_config
 {
-    char    *alg;       // "simple", "medium", "complex" o "adaptive" (por defecto)
-    int     bench;      // 0 o 1 si aparece --bench
-    int     alg_count;  // Contador de flags de algoritmo (máximo 1)
+	char	*alg;       // "simple", "medium", "complex" o "adaptive" 
+	//(por defecto)
+	int	bench;      // 0 o 1 si aparece --bench
+	int	alg_count;  // Contador de flags de algoritmo (máximo 1)
 }					t_config;
 
 t_stats	*get_stats(void);
@@ -122,7 +123,7 @@ t_node				*node_front(t_stack *stack, t_node *new);
 t_node				*node_back(t_stack *stack, t_node *new);
 t_node				*node_drag(t_stack *origin, t_node *victim);
 
-t_node			    *max_node(t_stack *src);
+t_node				*max_node(t_stack *src);
 t_node 				*min_node(t_stack *src);
 
 /* OPERATIONS */
@@ -146,8 +147,8 @@ void				ss(t_stack *a, t_stack *b);
 void				rr(t_stack *a, t_stack *b);
 void				rrr(t_stack *a, t_stack *b);
 
-void    			rotate_to_top(t_stack *src, t_node *climber);
-unsigned int		max(unsigned int n, unsigned int m);
+void				rotate_to_top(t_stack *src, t_node *climber);
+unsigned	int		max(unsigned int n, unsigned int m);
 void 				push_all_back(t_stack *a, t_stack *b);
 
 /* FROM ARGV TO NODE FUNCTIONS */
@@ -178,13 +179,13 @@ int					is_flag_valid(char *arg);
 
 /* LIST UTILS*/
 
-double	compute_disorder(t_stack *a);
-int mistake_counter(t_node *to_check, unsigned int i, unsigned int size);
+double				compute_disorder(t_stack *a);
+int 				mistake_counter(t_node *to_check, unsigned int i, unsigned int size);
 
-void	adaptive_alg(t_stack *a, t_stack *b);
-void	alg_chooser(t_stack *a, t_stack *b, t_config *cfg);
-void	o_nn_sort(t_stack *a, t_stack *b);
-void	o_nsqrtn_sort(t_stack *a, t_stack *b);
-int		 file_to_node(t_stack *a, char *filename);
+void				adaptive_alg(t_stack *a, t_stack *b);
+void				alg_chooser(t_stack *a, t_stack *b, t_config *cfg);
+void				o_nn_sort(t_stack *a, t_stack *b);
+void				o_nsqrtn_sort(t_stack *a, t_stack *b);
+int					file_to_node(t_stack *a, char *filename);
 
 #endif
