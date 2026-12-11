@@ -56,7 +56,8 @@ int	main(int argc, char *argv[])
 	a = new_stack('a');
 	b = new_stack('b');
 	init_config(&cfg);
-	if (!parse_args(argv, a, &cfg) || a->size == 0 || there_are_duplicates(a))
+	if (!a || !b || !parse_args(argv, a, &cfg)
+		|| a->size == 0 || there_are_duplicates(a))
 		return (exit_error(a, b));
 	assign_index_to_nodes(a);
 	assign_positions_to_nodes(a);
