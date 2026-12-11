@@ -2,9 +2,12 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: fhidalgo <fhidalgo@student.42madrid.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
+/*                                                    +:+ +:+        
+	+:+     */
+/*   By: fhidalgo <fhidalgo@student.42madrid.com    +#+  +:+      
+	+#+        */
+/*                                                +#+#+#+#+#+  
+	+#+           */
 /*   Created: 2026/11/20 01:29:27 by fhidalgo          #+#    #+#             */
 /*   Updated: 2026/11/25 12:43:55 by fhidalgo         ###   ########.fr       */
 /*                                                                            */
@@ -25,39 +28,39 @@
 
 typedef struct s_node
 {
-	struct s_node	*prev;
-	struct s_node	*next;
-	struct s_node	*target;
-	int				value;
-	unsigned int	index;
-	unsigned int	pos;
-	unsigned int	cost;
-}					t_node;
+	struct s_node *prev;
+	struct s_node *next;
+	struct s_node *target;
+	int value;
+	unsigned int index;
+	unsigned int pos;
+	unsigned int cost;
+} t_node;
 
 typedef struct s_stats
 {
-	double	disorder;
-	char	*strategy_used;
-	int		total;
-	int		sa;
-	int		sb;
-	int		ss;
-	int		pa;
-	int		pb;
-	int		ra;
-	int		rb;
-	int		rr;
-	int		rra;
-	int		rrb;
-	int		rrr;
-}			t_stats;
+	double disorder;
+	char *strategy_used;
+	int total;
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+} t_stats;
 
 typedef struct s_stack
 {
-	t_node			*head;
-	unsigned int	size;
-	char			name;
-}					t_stack;
+	t_node *head;
+	unsigned int size;
+	char name;
+} t_stack;
 
 typedef struct s_config
 {
