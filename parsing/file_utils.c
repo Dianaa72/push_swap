@@ -12,6 +12,7 @@
 
 #include "../push_swap.h"
 #include <fcntl.h>
+#include <ctype.h>
 
 static void	normalize_whitespace(char *str)
 {
@@ -20,7 +21,7 @@ static void	normalize_whitespace(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] == '\n' || str[i] == '\t' || str[i] == '\r')
+		if (isspace((unsigned char)str[i]))
 			str[i] = ' ';
 		i++;
 	}
